@@ -1,0 +1,25 @@
+# Data
+data/
+*.csv
+*.parquet
+*.zip
+# Secrets
+.env
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+#dbt
+target/
+dbt_packages/
+logs/
+#Editor/OS
+.DS_Store
+Thumbs.db
