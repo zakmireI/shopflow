@@ -38,3 +38,22 @@ The delivery date is empty for 2,965 orders, so it can't be used.
 - 775 orders have no items, 767 of them `unavailable` or `canceled`.
   Use a LEFT JOIN from `orders` to keep them.
 - `price` and `freight_value` are money: store them as decimal, not float.
+
+## Other tables
+
+| Table | Rows | Primary key |
+|---|---|---|
+| customers | 99,441 | `customer_id` |
+| products | 32,951 | `product_id` |
+| sellers | 3,095 | `seller_id` |
+| payments | 103,886 | `order_id` + `payment_sequential` |
+| reviews | 99,224 | `review_id` + `order_id` |
+| category translation | 71 | `product_category_name` |
+| geolocation | 1,000,163 | none (several points per zip prefix) |
+
+### Things to know
+
+- 96,096 real customers (`customer_unique_id`) for 99,441 orders.
+- 610 products have no category: label them `unknown`.
+- 2 categories have no English translation: use a LEFT JOIN and keep the original name.
+- geolocation is left out: no business question needs it, and joining it would multiply rows.
